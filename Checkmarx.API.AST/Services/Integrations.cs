@@ -132,13 +132,7 @@ namespace Checkmarx.API.AST.Services
         public virtual async System.Threading.Tasks.Task<IEnumerable<Profile>> GetProfilesAsync(int page = 1, int limit = 25, System.Threading.CancellationToken cancellationToken = default)
         {
             var urlBuilder_ = new System.Text.StringBuilder();
-
-
-#if DEBUG
             urlBuilder_.Append(BaseUrl != null ? BaseUrl.TrimEnd('/') : "").Append("/profiles?");
-#else
-            urlBuilder_.Append(BaseUrl != null ? BaseUrl.TrimEnd('/') : "").Append("/profiles/?"); 
-#endif
 
             urlBuilder_.Append(System.Uri.EscapeDataString("page") + "=").Append(System.Uri.EscapeDataString(ConvertToString(page, System.Globalization.CultureInfo.InvariantCulture))).Append("&");
 
@@ -289,11 +283,7 @@ namespace Checkmarx.API.AST.Services
         public virtual async System.Threading.Tasks.Task<FeedbackAppsCollection> GetFeedbackAppCollectionAsync(int page = 1, int limit = 25, System.Threading.CancellationToken cancellationToken = default)
         {
             var urlBuilder_ = new System.Text.StringBuilder();
-#if DEBUG
             urlBuilder_.Append(BaseUrl != null ? BaseUrl.TrimEnd('/') : "").Append("/v2/apps?");
-#else 
-            urlBuilder_.Append(BaseUrl != null ? BaseUrl.TrimEnd('/') : "").Append("/v2/apps/?");
-#endif
 
             urlBuilder_.Append(System.Uri.EscapeDataString("page") + "=").Append(System.Uri.EscapeDataString(ConvertToString(page, System.Globalization.CultureInfo.InvariantCulture))).Append("&");
 
